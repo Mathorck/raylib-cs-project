@@ -1,7 +1,6 @@
-using System.Collections;
 using Raylib_cs;
 
-namespace Raylib_cs_project.Utils;
+namespace Raylib_cs_project.Modules;
 
 public static class RessourcesManager
 {

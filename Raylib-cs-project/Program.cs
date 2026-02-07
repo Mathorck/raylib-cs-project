@@ -1,5 +1,6 @@
 ﻿using ImGuiNET;
-using Raylib_cs_project.Utils;
+using Raylib_cs_project.Modules;
+using Raylib_cs_project.Window;
 using Raylib_cs;
 using rlImGui_cs;
 
@@ -9,19 +10,21 @@ class Program
 {
     public static bool ProgramShouldClose = false;
     
-    private static float tickTimer = 0;
-    
-    static void Main(string[] args)
+    private static void Main(string[] args)
     {
         Raylib.InitWindow(Raylib.GetScreenHeight(), Raylib.GetScreenHeight(), "Raylib");
+        Raylib.SetConfigFlags(ConfigFlags.Msaa4xHint | ConfigFlags.FullscreenMode);
         Raylib.ToggleFullscreen();
-        rlImGui.Setup(true, true);
         Config.FpsNumber = 120;
+        
+        WindowManager.Init();
+        WindowManager.AddWindow(new ConfigWindow(), "config");
+        WindowManager.AddWindow(new MainWindow(), "main");
 
         while (!ProgramShouldClose)
         {
             TickManager.DeltaTime = Raylib.GetFrameTime();
-            ProgramShouldClose = Raylib.WindowShouldClose() && !Raylib.IsKeyPressed(KeyboardKey.Escape);
+            ProgramShouldClose = Raylib.WindowShouldClose() && !Raylib.IsKeyDown(KeyboardKey.Escape);
             
             Raylib.BeginDrawing();
             Draw();
@@ -32,32 +35,23 @@ class Program
                 Update();
             }
         }
-        
-        
+        WindowManager.Dispose();
+        RessourcesManager.Dispose();
         Raylib.CloseWindow();
     }
 
-    static void Update()
+    private static void Update()
     {
-        
+        WindowManager.UpdateWindows();
     }
 
-    static void Draw()
+    private static void Draw()
     {
         Raylib.ClearBackground(Color.RayWhite);
+        
+        WindowManager.DrawWindows();
+        
         if (Config.ShowFps)
             Raylib.DrawFPS(10,10);
-
-        rlImGui.Begin();
-        ImGui.ShowDemoWindow();
-        if (ImGui.Begin("Simple Window"))
-        {
-            ImGui.SetWindowFontScale(2);
-            ImGui.TextUnformatted("Icon text " + IconFonts.FontAwesome6.Book);
-        }
-        ImGui.End();
-        rlImGui.End();
-        
-        
     }
 }

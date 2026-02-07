@@ -1,4 +1,4 @@
-namespace Raylib_cs_project.Utils;
+namespace Raylib_cs_project.Modules;
 
 public static class TickManager
 {

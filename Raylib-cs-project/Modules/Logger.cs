@@ -1,6 +1,6 @@
 using Raylib_cs_project.Enums;
 
-namespace Raylib_cs_project.Utils;
+namespace Raylib_cs_project.Modules;
 
 public static class Logger
 {
@@ -26,9 +26,8 @@ public static class Logger
             if (ex is null)
                 Console.WriteLine($"{levelString}: {message}");
             else
-            {
                 Console.WriteLine($"{levelString}: {message}: {ex}");
-            }
+            
             
             Console.ResetColor();
         }
